@@ -1,0 +1,108 @@
+---
+import { hero, profile } from "../data/portfolio";
+
+const highlight = "시스템으로";
+---
+
+<section id="top" class="relative overflow-hidden">
+  <!-- Soft ambient wash, kept very subtle for the premium white look -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-gradient-to-b from-white to-transparent"
+  >
+  </div>
+
+  <div class="container-page pt-16 pb-20 md:pt-24 md:pb-28">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <!-- Copy -->
+      <div class="order-1">
+        <p class="eyebrow">{hero.eyebrow}</p>
+
+        <h1
+          class="mt-6 text-[2rem] font-bold leading-[1.18] tracking-[-0.02em] text-balance sm:text-5xl sm:leading-[1.14] lg:text-[3.4rem]"
+        >
+          {
+            hero.headline.map((line) => (
+              <span class="block">
+                {line.includes(highlight) ? (
+                  <>
+                    {line.split(highlight)[0]}
+                    <span class="text-accent">{highlight}</span>
+                    {line.split(highlight)[1]}
+                  </>
+                ) : (
+                  line
+                )}
+              </span>
+            ))
+          }
+        </h1>
+
+        <p class="mt-7 max-w-xl text-base leading-relaxed text-muted text-pretty sm:text-lg">
+          {hero.subcopy}
+        </p>
+
+        <!-- Proof line — quietly framed, not a chip -->
+        <p
+          class="mt-7 max-w-xl border-l-2 border-accent/40 pl-4 text-[0.95rem] leading-relaxed text-ink/80 text-pretty"
+        >
+          {hero.proofLine}
+        </p>
+
+        <div class="mt-9">
+          <a
+            href={hero.cta.href}
+            class="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-cta)] transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            {hero.cta.label}
+            <svg
+              class="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3v10" />
+              <path d="M3.5 8.5 8 13l4.5-4.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile image card -->
+      <div class="order-2">
+        <div
+          class="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.75rem] surface lg:max-w-md"
+        >
+          <!-- Elegant placeholder (shown when no profile image is present) -->
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-100"
+          >
+            <div
+              class="grid h-24 w-24 place-items-center rounded-full bg-white text-2xl font-semibold tracking-wide text-ink shadow-[var(--shadow-soft)] ring-1 ring-line"
+            >
+              {profile.initials}
+            </div>
+            <p class="mt-5 text-sm font-medium text-ink">{profile.name}</p>
+            <p class="mt-1 text-xs tracking-wide text-muted">{profile.role}</p>
+            <p class="mt-6 text-[0.7rem] tracking-wide text-muted/70">
+              public/profile.jpg
+            </p>
+          </div>
+
+          <!-- Actual image: sits on top, hides itself if the file is missing -->
+          <img
+            src={profile.profileImage}
+            alt={`${profile.name} — ${profile.role}`}
+            loading="eager"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+---
+import { gallery } from "../data/portfolio";
+---
+
+<section class="py-16 md:py-20">
+  <div class="container-page">
+    <!-- Header -->
+    <div class="flex items-end justify-between gap-6">
+      <div class="max-w-xl">
+        <h3 class="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+          {gallery.title}
+        </h3>
+        <p class="mt-3 text-base leading-relaxed text-muted text-pretty">
+          {gallery.description}
+        </p>
+      </div>
+
+      <!-- Prev / next controls (desktop) -->
+      <div class="hidden shrink-0 items-center gap-2 md:flex">
+        <button
+          type="button"
+          data-gallery-prev
+          aria-label="이전 이미지"
+          class="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 3 5 8l5 5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-gallery-next
+          aria-label="다음 이미지"
+          class="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 3 5 5-5 5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Rail -->
+    <div
+      data-gallery-rail
+      class="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 sm:gap-5"
+    >
+      {
+        gallery.items.map((item) => (
+          <article
+            class="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl surface sm:w-[46%] lg:w-[38%]"
+          >
+            <div class="relative aspect-[4/3] overflow-hidden">
+              {/* Elegant placeholder (shown if the image file is missing) */}
+              <div class="absolute inset-0 grid place-items-center bg-gradient-to-br from-slate-100 via-white to-slate-50">
+                <div class="grid-backdrop absolute inset-0 opacity-60" />
+                <div class="relative flex flex-col items-center">
+                  <svg class="h-8 w-8 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <circle cx="8.5" cy="9.5" r="1.5" />
+                    <path d="m4 17 4.5-4.5 3 3L16 11l4 4.5" />
+                  </svg>
+                  <span class="mt-2 text-xs font-medium tracking-wide text-slate-400">
+                    {item.category}
+                  </span>
+                </div>
+              </div>
+
+              <img
+                src={item.src}
+                alt={item.title}
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                onerror="this.style.display='none'"
+              />
+
+              {/* Category pill */}
+              <span class="absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-ink backdrop-blur">
+                {item.category}
+              </span>
+            </div>
+
+            <div class="p-5">
+              <h4 class="text-base font-semibold leading-snug tracking-tight text-balance">
+                {item.title}
+              </h4>
+              <p class="mt-2 text-sm leading-relaxed text-muted text-pretty">
+                {item.caption}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Horizontal gallery controls — no autoplay, scroll by ~one card.
+  const rail = document.querySelector<HTMLElement>("[data-gallery-rail]");
+  const prev = document.querySelector<HTMLButtonElement>("[data-gallery-prev]");
+  const next = document.querySelector<HTMLButtonElement>("[data-gallery-next]");
+
+  function step(): number {
+    if (!rail) return 0;
+    const card = rail.querySelector<HTMLElement>("article");
+    const gap = 20;
+    return card ? card.offsetWidth + gap : rail.clientWidth * 0.8;
+  }
+
+  prev?.addEventListener("click", () => {
+    rail?.scrollBy({ left: -step(), behavior: "smooth" });
+  });
+  next?.addEventListener("click", () => {
+    rail?.scrollBy({ left: step(), behavior: "smooth" });
+  });
+</script>

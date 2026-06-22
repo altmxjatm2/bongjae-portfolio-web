@@ -1,0 +1,66 @@
+---
+import type { SnapshotStat } from "../data/portfolio";
+
+interface Props {
+  title: string | string[];
+  stats: SnapshotStat[];
+}
+
+const { title, stats } = Astro.props;
+const titleLines = Array.isArray(title) ? title : [title];
+
+const accentClass = (accent?: "blue" | "green") =>
+  accent === "blue"
+    ? "text-accent"
+    : accent === "green"
+      ? "text-growth"
+      : "text-ink";
+---
+
+<section class="py-12 md:py-16">
+  <div class="container-page">
+    <div
+      class="grid gap-8 rounded-3xl surface p-7 sm:p-9 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12"
+    >
+      <!-- Title -->
+      <h3
+        class="text-xl font-bold leading-snug tracking-tight text-balance sm:text-2xl"
+      >
+        {titleLines.map((line) => <span class="block">{line}</span>)}
+      </h3>
+
+      <!-- Stats -->
+      <div
+        class="grid gap-6 sm:gap-8"
+        style={`grid-template-columns: repeat(${stats.length}, minmax(0, 1fr))`}
+      >
+        {
+          stats.map((stat) => (
+            <div>
+              <div class="flex items-baseline gap-0.5">
+                <span
+                  class={`text-[1.9rem] font-bold leading-none tracking-tight tabular-nums sm:text-4xl ${accentClass(stat.accent)}`}
+                >
+                  {stat.value}
+                </span>
+                {stat.unit && (
+                  <span
+                    class={`text-base font-semibold sm:text-lg ${accentClass(stat.accent)} opacity-80`}
+                  >
+                    {stat.unit}
+                  </span>
+                )}
+              </div>
+              <p class="mt-2.5 text-sm font-semibold text-ink">{stat.label}</p>
+              {stat.detail && (
+                <p class="mt-1 text-xs leading-relaxed text-muted">
+                  {stat.detail}
+                </p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

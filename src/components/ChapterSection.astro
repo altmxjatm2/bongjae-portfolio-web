@@ -1,0 +1,85 @@
+---
+interface Callout {
+  label: string;
+  value: string;
+  description: string;
+}
+
+interface Props {
+  id?: string;
+  label: string;
+  title: string[];
+  body: string[];
+  note?: string;
+  callout?: Callout;
+  /** Give the visualization column extra room (used by Chapter 01). */
+  wide?: boolean;
+}
+
+const { id, label, title, body, note, callout, wide = false } = Astro.props;
+
+const gridClass = wide
+  ? "lg:grid-cols-[0.82fr_1.18fr]"
+  : "lg:grid-cols-2";
+---
+
+<section id={id} class="py-20 md:py-28">
+  <div class="container-page">
+    <div class={`grid items-start gap-12 lg:gap-14 ${gridClass}`}>
+      <!-- Editorial column -->
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="h-px w-8 bg-accent/60"></span>
+          <span
+            class="text-xs font-semibold tracking-[0.2em] text-accent"
+          >
+            {label}
+          </span>
+        </div>
+
+        <h2
+          class="mt-5 text-[1.7rem] font-bold leading-[1.28] tracking-[-0.015em] text-balance sm:text-4xl sm:leading-[1.22]"
+        >
+          {title.map((line) => <span class="block">{line}</span>)}
+        </h2>
+
+        <div class="mt-6 space-y-4">
+          {
+            body.map((paragraph) => (
+              <p class="text-base leading-relaxed text-muted text-pretty">
+                {paragraph}
+              </p>
+            ))
+          }
+        </div>
+
+        {
+          note && (
+            <p class="mt-5 rounded-xl bg-bg px-4 py-3 text-sm leading-relaxed text-muted/90 ring-1 ring-line">
+              {note}
+            </p>
+          )
+        }
+
+        {
+          callout && (
+            <div class="mt-8 inline-flex flex-col rounded-2xl border border-line bg-card p-5 shadow-[var(--shadow-soft)]">
+              <span class="text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
+                {callout.label}
+              </span>
+              <span class="mt-2 text-3xl font-bold tracking-tight text-accent">
+                {callout.value}
+              </span>
+              <span class="mt-2 text-sm text-muted">{callout.description}</span>
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Visualization column (slot) -->
+      <div class="w-full">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

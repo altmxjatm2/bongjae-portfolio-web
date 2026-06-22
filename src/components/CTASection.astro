@@ -1,0 +1,60 @@
+---
+import { finalCta } from "../data/portfolio";
+---
+
+<section class="pb-24 pt-8 md:pb-32 md:pt-12">
+  <div class="container-page">
+    <div
+      class="relative overflow-hidden rounded-[2rem] bg-ink px-7 py-16 text-center sm:px-12 sm:py-20"
+    >
+      <!-- Subtle dotted backdrop + accent glow -->
+      <div
+        class="pointer-events-none absolute inset-0 opacity-[0.18]"
+        style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.4) 1px, transparent 0); background-size: 24px 24px;"
+      >
+      </div>
+      <div
+        class="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-accent/25 blur-[100px]"
+      >
+      </div>
+
+      <div class="relative mx-auto max-w-2xl">
+        <h2
+          class="text-[1.7rem] font-bold leading-[1.32] tracking-[-0.015em] text-white text-balance sm:text-[2.4rem] sm:leading-[1.26]"
+        >
+          {finalCta.title.map((line) => <span class="block">{line}</span>)}
+        </h2>
+
+        <p
+          class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 text-pretty"
+        >
+          {finalCta.body}
+        </p>
+
+        <div class="mt-10">
+          <a
+            href={finalCta.cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-white shadow-[var(--shadow-cta)] transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            {finalCta.cta.label}
+            <svg
+              class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 8h10" />
+              <path d="m8.5 3.5 4.5 4.5-4.5 4.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

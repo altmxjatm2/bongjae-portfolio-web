@@ -1,0 +1,95 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import GrowthGapSection from "../components/GrowthGapSection.astro";
+import ProofStrip from "../components/ProofStrip.astro";
+import StoryPivot from "../components/StoryPivot.astro";
+import ChapterSection from "../components/ChapterSection.astro";
+import BrandSystemBeforeAfter from "../components/BrandSystemBeforeAfter.astro";
+import RetailGrowthProof from "../components/RetailGrowthProof.astro";
+import OfflineGallery from "../components/OfflineGallery.astro";
+import DataSnapshot from "../components/DataSnapshot.astro";
+import AeoPreview from "../components/AeoPreview.astro";
+import OperatingSystem from "../components/OperatingSystem.astro";
+import CTASection from "../components/CTASection.astro";
+
+import {
+  chapter01,
+  chapter02,
+  chapter03,
+  organicSnapshot,
+  crmSnapshot,
+  profile,
+} from "../data/portfolio";
+---
+
+<Layout>
+  <Header />
+
+  <main>
+    <Hero />
+
+    <GrowthGapSection />
+
+    <ProofStrip />
+
+    <StoryPivot />
+
+    <!-- Chapter 01 — Brand Operating System -->
+    <ChapterSection
+      id="chapter-01"
+      label={chapter01.label}
+      title={chapter01.title}
+      body={chapter01.body}
+      callout={chapter01.callout}
+      wide={true}
+    >
+      <BrandSystemBeforeAfter />
+    </ChapterSection>
+
+    <!-- Data Snapshot — Organic Growth -->
+    <DataSnapshot title={organicSnapshot.title} stats={organicSnapshot.stats} />
+
+    <!-- Chapter 02 — Offline & Showroom -->
+    <ChapterSection
+      id="chapter-02"
+      label={chapter02.label}
+      title={chapter02.title}
+      body={chapter02.body}
+    >
+      <RetailGrowthProof />
+    </ChapterSection>
+
+    <OfflineGallery />
+
+    <!-- Data Snapshot — CRM -->
+    <DataSnapshot title={crmSnapshot.title} stats={crmSnapshot.stats} />
+
+    <!-- Chapter 03 — AEO & AI Overview -->
+    <ChapterSection
+      id="chapter-03"
+      label={chapter03.label}
+      title={chapter03.title}
+      body={chapter03.body}
+      note={chapter03.note}
+      callout={chapter03.callout}
+    >
+      <AeoPreview />
+    </ChapterSection>
+
+    <OperatingSystem />
+
+    <CTASection />
+  </main>
+
+  <footer class="border-t border-line">
+    <div
+      class="container-page flex flex-col items-center justify-between gap-3 py-8 text-sm text-muted sm:flex-row"
+    >
+      <span class="font-semibold text-ink">{profile.name}</span>
+      <span>{profile.role}</span>
+      <span>© {new Date().getFullYear()}</span>
+    </div>
+  </footer>
+</Layout>

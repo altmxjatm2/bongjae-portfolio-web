@@ -1,0 +1,56 @@
+---
+import { retailProof } from "../data/portfolio";
+const { label, mainValue, mainTransition, description, subMetrics } = retailProof;
+---
+
+<div class="overflow-hidden rounded-3xl surface shadow-[var(--shadow-card)]">
+  <div class="p-7 sm:p-8">
+    <!-- Label -->
+    <div class="flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-growth"></span>
+      <span class="text-[0.7rem] font-semibold tracking-[0.18em] text-muted">
+        {label}
+      </span>
+    </div>
+
+    <!-- Main metric -->
+    <div class="mt-6 flex items-end gap-5">
+      <div>
+        <div class="text-5xl font-bold leading-none tracking-tight text-ink sm:text-6xl">
+          {mainValue}
+        </div>
+        <div class="mt-3 text-lg font-semibold tracking-tight text-growth sm:text-xl">
+          {mainTransition}
+        </div>
+      </div>
+
+      <!-- Mini growth bars: start → end -->
+      <div class="ml-auto flex h-16 items-end gap-1.5" aria-hidden="true">
+        <span class="w-3 rounded-t bg-line" style="height: 26%"></span>
+        <span class="w-3 rounded-t bg-line/80" style="height: 44%"></span>
+        <span class="w-3 rounded-t bg-growth/30" style="height: 66%"></span>
+        <span class="w-3 rounded-t bg-growth" style="height: 100%"></span>
+      </div>
+    </div>
+
+    <p class="mt-5 text-sm text-muted">{description}</p>
+  </div>
+
+  <!-- Sub metrics -->
+  <div class="border-t border-line">
+    {
+      subMetrics.map((metric, i) => (
+        <div
+          class={`px-7 py-4 sm:px-8 ${i > 0 ? "border-t border-line" : ""}`}
+        >
+          <p class="text-[0.7rem] font-semibold tracking-[0.14em] text-accent uppercase">
+            {metric.key}
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink text-pretty">
+            {metric.value}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</div>

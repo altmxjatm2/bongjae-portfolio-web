@@ -1,0 +1,52 @@
+---
+import { proof } from "../data/portfolio";
+
+const accentClass = (accent?: "blue" | "green") =>
+  accent === "blue"
+    ? "text-accent"
+    : accent === "green"
+      ? "text-growth"
+      : "text-ink";
+---
+
+<section id="proof" class="py-20 md:py-28">
+  <div class="container-page">
+    <h2
+      class="text-2xl font-bold tracking-tight text-balance sm:text-3xl"
+    >
+      {proof.title}
+    </h2>
+
+    <div
+      class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-5"
+    >
+      {
+        proof.stats.map((stat) => (
+          <div class="group relative flex flex-col justify-between rounded-2xl surface p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card)] sm:p-6 [&:last-child]:col-span-2 lg:[&:last-child]:col-span-1">
+            <div class="flex items-baseline gap-0.5">
+              <span
+                class={`text-[2.1rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2.4rem] ${accentClass(stat.accent)}`}
+              >
+                {stat.value}
+              </span>
+              {stat.unit && (
+                <span
+                  class={`text-lg font-semibold ${accentClass(stat.accent)} opacity-80`}
+                >
+                  {stat.unit}
+                </span>
+              )}
+            </div>
+
+            <div class="mt-4">
+              <p class="text-sm font-semibold text-ink">{stat.label}</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                {stat.detail}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
